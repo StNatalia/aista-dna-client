@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДНК Клієнта — CV Builder для українок у Бельгії</title>
+<style>
+  :root {
+    --blue: #1a56db;
+    --blue-light: #e8f0fe;
+    --blue-mid: #c7d9fb;
+    --red: #e02424;
+    --red-light: #fde8e8;
+    --green: #057a55;
+    --green-light: #def7ec;
+    --yellow: #c27803;
+    --yellow-light: #fef3c7;
+    --purple: #6c2bd9;
+    --purple-light: #ede9fe;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-400: #9ca3af;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--gray-100);
+    color: var(--gray-800);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+
+  /* ── HEADER ── */
+  .doc-header {
+    background: linear-gradient(135deg, #1a56db 0%, #1e40af 60%, #312e81 100%);
+    color: white;
+    padding: 52px 40px 44px;
+    text-align: center;
+  }
+  .doc-header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-size: 12px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .doc-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .doc-header .subtitle {
+    font-size: 14px;
+    opacity: .75;
+    margin-bottom: 28px;
+  }
+  .insight-box {
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    max-width: 740px;
+    margin: 0 auto;
+    text-align: left;
+  }
+  .insight-box .insight-label {
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    opacity: .7;
+    margin-bottom: 8px;
+  }
+  .insight-box p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .insight-box strong { color: #fef3c7; }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* ── ICP BLOCK ── */
+  .icp-card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px;
+    margin-bottom: 32px;
+    border-left: 5px solid var(--blue);
+  }
+  .icp-card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .icp-card .icp-also {
+    font-size: 13px;
+    color: var(--gray-600);
+    margin-bottom: 20px;
+  }
+  .icp-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .icp-stat {
+    background: var(--blue-light);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .icp-stat .label { font-size: 11px; color: var(--gray-600); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 3px; }
+  .icp-stat .value { font-size: 14px; font-weight: 600; color: var(--gray-900); }
+
+  /* ── SECTION ── */
+  .section {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-header .part-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+  .section-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gray-900);
+  }
+  .section-body { padding: 28px; }
+
+  /* ── SUBSECTION ── */
+  .subsection { margin-bottom: 28px; }
+  .subsection:last-child { margin-bottom: 0; }
+  .subsection h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--gray-100);
+  }
+  .subsection p { color: var(--gray-700); margin-bottom: 8px; }
+  .subsection p:last-child { margin-bottom: 0; }
+  .subsection ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .subsection ul li {
+    padding: 8px 12px;
+    background: var(--gray-50);
+    border-radius: 6px;
+    color: var(--gray-700);
+    font-size: 14px;
+    display: flex;
+    gap: 8px;
+  }
+  .subsection ul li::before { content: "→"; color: var(--blue); flex-shrink: 0; }
+
+  /* ── QUOTE ── */
+  .quote {
+    background: var(--blue-light);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    font-style: italic;
+    color: var(--gray-700);
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  .quote.red { background: var(--red-light); border-color: var(--red); }
+  .quote.green { background: var(--green-light); border-color: var(--green); }
+  .quote.yellow { background: var(--yellow-light); border-color: var(--yellow); }
+  .quote.purple { background: var(--purple-light); border-color: var(--purple); }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 6px;
+  }
+  .card {
+    border-radius: 10px;
+    padding: 16px 18px;
+    border: 1px solid transparent;
+  }
+  .card.red { background: var(--red-light); border-color: #fca5a5; }
+  .card.yellow { background: var(--yellow-light); border-color: #fde68a; }
+  .card.green { background: var(--green-light); border-color: #6ee7b7; }
+  .card.purple { background: var(--purple-light); border-color: #c4b5fd; }
+  .card.blue { background: var(--blue-light); border-color: var(--blue-mid); }
+  .card .card-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    opacity: .65;
+  }
+  .card.red .card-num { color: var(--red); }
+  .card.yellow .card-num { color: var(--yellow); }
+  .card.green .card-num { color: var(--green); }
+  .card.purple .card-num { color: var(--purple); }
+  .card.blue .card-num { color: var(--blue); }
+  .card h4 { font-size: 14px; font-weight: 700; color: var(--gray-900); margin-bottom: 6px; }
+  .card p { font-size: 13px; color: var(--gray-700); line-height: 1.5; }
+
+  /* ── VALUES LIST ── */
+  .values-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .value-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--gray-50);
+    border-radius: 8px;
+  }
+  .value-num {
+    width: 26px;
+    height: 26px;
+    background: var(--blue);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .value-item strong { font-size: 14px; color: var(--gray-900); }
+  .value-item span { font-size: 13px; color: var(--gray-600); }
+
+  /* ── IDENTITY BLOCK ── */
+  .identity-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 10px;
+  }
+  @media(max-width: 540px) { .identity-split { grid-template-columns: 1fr; } }
+  .identity-col {
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .identity-col.before { background: var(--green-light); border: 1px solid #6ee7b7; }
+  .identity-col.after { background: var(--red-light); border: 1px solid #fca5a5; }
+  .identity-col .col-label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+  .identity-col.before .col-label { color: var(--green); }
+  .identity-col.after .col-label { color: var(--red); }
+  .identity-col p { font-size: 14px; color: var(--gray-800); }
+
+  /* ── SITUATIONS ── */
+  .situation {
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+  .situation:last-child { margin-bottom: 0; }
+  .situation h4 { font-size: 14px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px; }
+  .situation p { font-size: 14px; color: var(--gray-700); margin-bottom: 6px; }
+
+  /* ── TABLE ── */
+  .styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .styled-table th {
+    background: var(--gray-900);
+    color: white;
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+  .styled-table th:first-child { border-radius: 8px 0 0 0; }
+  .styled-table th:last-child { border-radius: 0 8px 0 0; }
+  .styled-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--gray-100);
+    color: var(--gray-700);
+    vertical-align: top;
+  }
+  .styled-table tr:last-child td { border-bottom: none; }
+  .styled-table tr:nth-child(even) td { background: var(--gray-50); }
+
+  /* ── TRIGGER BLOCK ── */
+  .trigger-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+  .trigger-item:last-child { margin-bottom: 0; }
+  .trigger-num {
+    width: 32px;
+    height: 32px;
+    background: var(--yellow-light);
+    border: 2px solid #fde68a;
+    color: var(--yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .trigger-item.star .trigger-num {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #b45309;
+  }
+  .trigger-content h4 { font-size: 14px; font-weight: 700; color: var(--gray-900); margin-bottom: 4px; }
+  .trigger-content p { font-size: 13px; color: var(--gray-700); }
+
+  /* ── OFFER FUNNEL ── */
+  .offer-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    counter-reset: step;
+  }
+  .offer-step {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--gray-100);
+    align-items: flex-start;
+  }
+  .offer-step:last-child { border-bottom: none; }
+  .offer-step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .offer-step-label { font-size: 12px; color: var(--blue); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+  .offer-step p { font-size: 14px; color: var(--gray-700); }
+
+  /* ── FUNNEL PATH ── */
+  .funnel-path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .funnel-node {
+    background: var(--blue-light);
+    border: 1px solid var(--blue-mid);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+  }
+  .funnel-arrow { color: var(--gray-400); font-size: 16px; }
+
+  /* ── CONCLUSION ── */
+  .conclusion {
+    background: linear-gradient(135deg, #1a56db, #312e81);
+    color: white;
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    margin-top: 32px;
+    text-align: center;
+  }
+  .conclusion h2 { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+  .conclusion .core { font-size: 17px; color: #fef3c7; font-weight: 600; margin-bottom: 20px; line-height: 1.5; }
+  .conclusion .formula {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 10px;
+    padding: 18px 22px;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: left;
+  }
+  .conclusion .formula strong { color: #fef3c7; }
+
+  /* ── TAGS ── */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .tag.hot { background: var(--red-light); color: var(--red); }
+  .tag.trust { background: var(--green-light); color: var(--green); }
+
+  /* ── PHRASES ── */
+  .phrase-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+  .phrase-item {
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--gray-50);
+    border-left: 3px solid var(--gray-200);
+  }
+  .phrase-item .from { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gray-400); margin-bottom: 4px; }
+  .phrase-item .said { font-size: 14px; color: var(--gray-800); font-style: italic; margin-bottom: 4px; }
+  .phrase-item .thought { font-size: 13px; color: var(--gray-600); }
+  .phrase-item.said-red { border-left-color: var(--red); }
+  .phrase-item.said-blue { border-left-color: var(--blue); }
+
+  /* ── MOMENT CARD ── */
+  .moment-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 6px; }
+  .moment-card {
+    background: var(--purple-light);
+    border: 1px solid #c4b5fd;
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .moment-card h4 { font-size: 13px; font-weight: 700; color: var(--purple); margin-bottom: 6px; }
+  .moment-card p { font-size: 13px; color: var(--gray-700); line-height: 1.5; }
+
+  /* ── TRUST SIGNALS ── */
+  .trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
+  @media(max-width: 540px) { .trust-grid { grid-template-columns: 1fr; } }
+  .trust-box { border-radius: 10px; padding: 16px 18px; }
+  .trust-box.yes { background: var(--green-light); border: 1px solid #6ee7b7; }
+  .trust-box.no { background: var(--red-light); border: 1px solid #fca5a5; }
+  .trust-box .trust-label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+  .trust-box.yes .trust-label { color: var(--green); }
+  .trust-box.no .trust-label { color: var(--red); }
+  .trust-box ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .trust-box li { font-size: 13px; color: var(--gray-700); display: flex; gap: 6px; }
+  .trust-box.yes li::before { content: "✓"; color: var(--green); font-weight: 700; }
+  .trust-box.no li::before { content: "✗"; color: var(--red); font-weight: 700; }
+
+  /* ── KEY PHRASE TAGS ── */
+  .phrase-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .phrase-tag {
+    background: var(--gray-900);
+    color: #e5e7eb;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-style: italic;
+  }
+
+  @media(max-width: 600px) {
+    .doc-header { padding: 36px 20px 32px; }
+    .doc-header h1 { font-size: 22px; }
+    .section-body { padding: 20px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .icp-stats { grid-template-columns: 1fr 1fr; }
+    .conclusion { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="doc-header">
+  <div class="badge">⭐ Канонічний документ · 2026-05-14</div>
+  <h1>ДНК Клієнта — CV Builder<br>для українок у Бельгії</h1>
+  <div class="subtitle">Методологія Vlad Yasko · 6 синтезів DeepResearch + DNA CV Builder + KB v4/v5</div>
+  <div class="insight-box">
+    <div class="insight-label">Головне відкриття</div>
+    <p>Олена не купує CV і навіть не першу співбесіду. Вона купує <strong>повернення ідентичності</strong> — право знову назвати себе фахівцем і щоб це нарешті почули. Весь маркетинг крутиться навколо цього одного психологічного ядра.</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ══ ICP ══ -->
+  <div class="icp-card">
+    <h2>ICP: Олена, 34, Гент</h2>
+    <div class="icp-also">Також: Вікторія, Тетяна, Ірина, Наталя. Між собою — "дівчата", "наші", "ми, українки."</div>
+    <div class="icp-stats">
+      <div class="icp-stat"><div class="label">Вік</div><div class="value">30–44 роки</div></div>
+      <div class="icp-stat"><div class="label">Стать</div><div class="value">100% жінки</div></div>
+      <div class="icp-stat"><div class="label">Дохід</div><div class="value">€0–1,200/міс</div></div>
+      <div class="icp-stat"><div class="label">Робота зараз</div><div class="value">cleaning / warehouse</div></div>
+      <div class="icp-stat"><div class="label">Мова NL</div><div class="value">A2–B1</div></div>
+      <div class="icp-stat"><div class="label">Надіслала заявок</div><div class="value">70–150</div></div>
+      <div class="icp-stat"><div class="label">Запрошень отримала</div><div class="value">0–2</div></div>
+    </div>
+  </div>
+
+  <!-- ══ ЧАСТИНА 1 ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="part-num">Частина 1</div>
+        <h2>Ідентичність, цінності і світогляд</h2>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="subsection">
+        <h3>Вік і життєвий етап</h3>
+        <p>В Україні до 34 вона була кимось — мала посаду, стаж, повагу колег. Можливо, керувала командою. Її називали по імені-по батькові.</p>
+        <p>У Бельгії цей вік став пасткою. Вона — саме в тому віці, коли мала б бути на піку кар'єри. І саме це болить найбільше.</p>
+        <div class="quote red">Криза не підліткова — набагато глибша: <em>"Хто я тут?"</em></div>
+      </div>
+
+      <div class="subsection">
+        <h3>Спосіб прийняття рішень</h3>
+        <p>Рішення приймає сама. Але у голові часто звучить внутрішній голос — <em>"не витрачай гроші на дурниці."</em> Схильна до соціального доказу: <strong>"подруга спробувала — і їй допомогло"</strong> працює краще за будь-яку статистику.</p>
+        <div class="quote">"Рішення приймає емоційно — потім раціоналізує."</div>
+      </div>
+
+      <div class="subsection">
+        <h3>Ставлення до грошей</h3>
+        <div class="quote yellow">€9 — це не дрібниця. <em>"За ці €9 я куплю продукти на два дні. Або потрачу на CV — і може щось зміниться."</em></div>
+        <p>Гроші — безпека, не розкіш. Марні витрати — гріх. Але інвестицію в себе — якщо дійсно вірить — може дозволити.</p>
+      </div>
+
+      <div class="subsection">
+        <h3>Спосіб життя</h3>
+        <ul>
+          <li>Знімна квартира у Генті, Брюсселі, Антверпені, Льєжі</li>
+          <li>День: рано встати → відвезти дітей → cleaning/склад 8–16h → забрати дітей → готувати → уроки → впасти від втоми</li>
+          <li><strong>Телефон — головний інструмент.</strong> Все робить через смартфон</li>
+          <li>WhatsApp, Telegram, Facebook — основні канали</li>
+          <li>YouTube українською ввечері після того, як діти засинають</li>
+          <li>Технології сприймає обережно. Якщо інтерфейс простий — розбереться</li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <h3>Надії та мрії (ті, що не визнає вголос)</h3>
+        <div class="quote blue">Зовні: <em>"Хочу нормальну роботу, щоб діти не соромилися."</em></div>
+        <p style="margin-top:10px;">Всередині — більше:</p>
+        <ul>
+          <li>Хоче знову відчути себе фахівцем. Щоб її запитували поради</li>
+          <li>Хоче, щоб на роботі сприймали як спеціаліста, а не "ту українку"</li>
+          <li>Хоче заробляти достатньо, щоб не рахувати кожне євро</li>
+          <li>Хоче сказати мамі: <em>"В мене все добре. Я знайшла нормальну роботу тут."</em></li>
+          <li>Хоче довести собі — що переїзд був не катастрофою, а початком нової глави</li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <h3>Основні цінності</h3>
+        <div class="values-list">
+          <div class="value-item"><div class="value-num">1</div><strong>Сім'я</strong><span>— діти, їхнє майбутнє</span></div>
+          <div class="value-item"><div class="value-num">2</div><strong>Гідність</strong><span>— бути шанованою, а не "тією українкою"</span></div>
+          <div class="value-item"><div class="value-num">3</div><strong>Чесність</strong><span>— не хоче вдавати, що вона хтось інший</span></div>
+          <div class="value-item"><div class="value-num">4</div><strong>Стабільність</strong><span>— впевненість у завтрашньому дні</span></div>
+          <div class="value-item"><div class="value-num">5</div><strong>Професіоналізм</strong><span>— пишається своїм досвідом і знаннями</span></div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Ідентичність — КЛЮЧОВА</h3>
+        <div class="identity-split">
+          <div class="identity-col before">
+            <div class="col-label">В Україні</div>
+            <p><em>"Я — бухгалтер. Я — мама. Я — фахівець."</em></p>
+          </div>
+          <div class="identity-col after">
+            <div class="col-label">У Бельгії</div>
+            <p><em>"Я — прибиральниця... Я — біженка... Я — тимчасова..."</em></p>
+          </div>
+        </div>
+        <div class="quote red" style="margin-top:12px;">Цей розрив між тим, ким вона була, і тим, ким її бачать тут — <strong>головний внутрішній конфлікт</strong>. Коли VDAB каже "Ваш диплом не підходить" — це не про диплом. Це про неї саму.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ ЧАСТИНА 2 ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="part-num">Частина 2</div>
+        <h2>Болі, страхи і тригери</h2>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="subsection">
+        <h3>5 ключових проблем</h3>
+        <div class="cards-grid">
+          <div class="card red">
+            <div class="card-num">Проблема 1</div>
+            <h4>"Надсилаю CV — тиша"</h4>
+            <p>94-й автовідповідь. Кожна відмова = удар по ідентичності. Це вже не про роботу — це про неї як людину.</p>
+          </div>
+          <div class="card red">
+            <div class="card-num">Проблема 2</div>
+            <h4>"Мій досвід нічого не вартує тут"</h4>
+            <p>"Старший методист кабінету" → Google Translate → бельгієць не розуміє. Досвід є, але не "зчитується."</p>
+          </div>
+          <div class="card red">
+            <div class="card-num">Проблема 3</div>
+            <h4>"Мова — це стіна"</h4>
+            <p>A2–B1 сприймає як непереборний бар'єр. Реальність: багато позицій вимагають лише B1. Їй цього ніхто не сказав.</p>
+          </div>
+          <div class="card red">
+            <div class="card-num">Проблема 4</div>
+            <h4>"Без NARIC — я ніхто"</h4>
+            <p>99% UA дипломів без BE еквівалента. Думає: без визнання — немає сенсу подаватися. Хоча більшість позицій диплому не вимагають.</p>
+          </div>
+          <div class="card red">
+            <div class="card-num">Проблема 5</div>
+            <h4>"Я не знаю правил гри"</h4>
+            <p>VDAB, interim agencies, ATS, DOCX-вимоги — відчуває себе іноземцем у казино без пояснень.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Топ-5 найпотужніших емоцій</h3>
+        <div class="cards-grid">
+          <div class="card yellow">
+            <div class="card-num">Емоція 1</div>
+            <h4>Сором</h4>
+            <p>Щоранку бачить жінок в офісному одязі. Сором перед мамою. Перед собою колишньою — фахівцем з 10-річним стажем.</p>
+          </div>
+          <div class="card yellow">
+            <div class="card-num">Емоція 2</div>
+            <h4>Безсилля</h4>
+            <p><em>"Я роблю все правильно, але нічого не змінюється."</em> Найруйнівніше відчуття. Не знає що ще спробувати.</p>
+          </div>
+          <div class="card yellow">
+            <div class="card-num">Емоція 3</div>
+            <h4>Невидимість</h4>
+            <p>Її не бачать як фахівця. Бачать категорію. Байдужість рекрутерів — гірше за хамство.</p>
+          </div>
+          <div class="card yellow">
+            <div class="card-num">Емоція 4</div>
+            <h4>Тривога</h4>
+            <p>TP закінчується у березні 2027. Ця тривога фонова, постійна, виснажлива. З нею прокидається і з нею засинає.</p>
+          </div>
+          <div class="card yellow">
+            <div class="card-num">Емоція 5</div>
+            <h4>Прихований гнів</h4>
+            <p>На VDAB, на рекрутерів. Не показує — але несе.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Топ-5 найбільших страхів</h3>
+        <div class="cards-grid">
+          <div class="card purple">
+            <div class="card-num">Страх 1</div>
+            <h4>"Я залишуся прибиральницею назавжди"</h4>
+            <p>Вночі: <em>"Я що, за це вивозила дітей з-під бомб?"</em></p>
+          </div>
+          <div class="card purple">
+            <div class="card-num">Страх 2</div>
+            <h4>Temporary Protection закінчиться</h4>
+            <p>Березень 2027. Конкретна дата. Діти тут ходять до школи. Екзистенційний страх.</p>
+          </div>
+          <div class="card purple">
+            <div class="card-num">Страх 3</div>
+            <h4>"Досвід протухне"</h4>
+            <p>Чим довше в cleaning, тим більший gap. <em>"Хто мене візьме після 4 років прибирання?"</em></p>
+          </div>
+          <div class="card purple">
+            <div class="card-num">Страх 4</div>
+            <h4>"Витрачу гроші — і знову нічого"</h4>
+            <p>Страх не в €9. Страх — у черговому розчаруванні. У тому, що знову відчує себе дурною.</p>
+          </div>
+          <div class="card purple">
+            <div class="card-num">Страх 5</div>
+            <h4>"Діти будуть соромитися мене"</h4>
+            <p>Донька: <em>"Мамо, чому ти прибираєш?"</em> Олена не спала тієї ночі.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>5 болючих фраз від оточення</h3>
+        <div class="phrase-list">
+          <div class="phrase-item">
+            <div class="from">Подруга (підтримуючи)</div>
+            <div class="said"><em>"Ну нічого, прибирання — це теж нормально. Головне — діти здорові."</em></div>
+            <div class="thought">Думає: "Це не нормально. Це не те, для чого я вчилася 5 років."</div>
+          </div>
+          <div class="phrase-item said-red">
+            <div class="from">Рекрутер</div>
+            <div class="said"><em>"Uw Nederlands is niet goed genoeg voor kantoorwerk."</em></div>
+            <div class="thought">Без злості. Але це вирок.</div>
+          </div>
+          <div class="phrase-item">
+            <div class="from">Мама з України</div>
+            <div class="said"><em>"Ну і чому ти туди поїхала? Тут хоч знайомі всі..."</em></div>
+          </div>
+          <div class="phrase-item said-blue">
+            <div class="from">Знайома</div>
+            <div class="said"><em>"А Люда вже в офісі працює. Вона там через якийсь CV-сервіс знайшла роботу."</em></div>
+          </div>
+          <div class="phrase-item said-red">
+            <div class="from">Вона сама — о 3 ночі</div>
+            <div class="said"><em>"Можливо, я просто недостатньо розумна для цього. Може, це не моє."</em></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>5 болючих ситуацій</h3>
+        <div class="situation">
+          <h4>Ситуація 1 — Знову відкриває пошту</h4>
+          <p>Вівторок, 19:30. Діти роблять уроки. Папка "Надіслані": 94 листи за 4 місяці. Відповідей — 6. Запрошень — 1, потім відмова.</p>
+          <div class="quote red"><em>"Що я роблю не так?"</em></div>
+        </div>
+        <div class="situation">
+          <h4>Ситуація 2 — Подруга знайшла офісну роботу</h4>
+          <p>Катя — схожий рівень мови, менший досвід. Знайшла адміністративну позицію. Олена щиро радіє. Але коли кладе трубку — сидить 10 хвилин у тиші.</p>
+          <div class="quote red"><em>"Чому вона, а не я?"</em></div>
+        </div>
+        <div class="situation">
+          <h4>Ситуація 3 — Jobdate з VDAB</h4>
+          <p>Готувалася. Красиво одяглася. Рекрутер дивився крізь неї — не розумів що таке "методист відділу кадрів."</p>
+          <div class="quote red"><em>"We nemen uw cv mee."</em> Не зв'язалися.</div>
+        </div>
+        <div class="situation">
+          <h4>Ситуація 4 — Донька ставить питання</h4>
+          <p>Донька: <em>"Мамо, а чому ти не працюєш, як мама Аліни? Але ти ж вчителька. Чому не можна тут?"</em> Тієї ночі Олена довго не спить.</p>
+        </div>
+        <div class="situation">
+          <h4>Ситуація 5 — VDAB пропонує черговий "траєкт"</h4>
+          <p>Знову місяці курсів. Рік тому вже проходила — отримала сертифікат, якого ніхто не запитав.</p>
+          <div class="quote red"><em>"Ik wil werk, en ik krijg een traject."</em></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ ЧАСТИНА 3 ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="part-num">Частина 3</div>
+        <h2>Бар'єри, міфи і минулий досвід</h2>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="subsection">
+        <h3>5 ключових перешкод</h3>
+        <div class="cards-grid">
+          <div class="card blue">
+            <div class="card-num">Перешкода 1</div>
+            <h4>"Спочатку мова — потім робота"</h4>
+            <p>Чекає "ідеального моменту" — він не настає. Gap у резюме росте. 40% позицій допускають B1.</p>
+          </div>
+          <div class="card blue">
+            <div class="card-num">Перешкода 2</div>
+            <h4>"Без NARIC нічого не вийде"</h4>
+            <p>Думає диплом = право на роботу. Більшість позицій диплому не вимагають.</p>
+          </div>
+          <div class="card blue">
+            <div class="card-num">Перешкода 3</div>
+            <h4>"Не знаю як CV по-бельгійськи"</h4>
+            <p>Кілька відео — суперечать одне одному. Шаблон скачала — незрозуміло як адаптувати.</p>
+          </div>
+          <div class="card blue">
+            <div class="card-num">Перешкода 4</div>
+            <h4>"У мене немає часу"</h4>
+            <p>Реальна умова, не відмовка. Саме тому "15 хвилин" — критична вимога продукту.</p>
+          </div>
+          <div class="card blue">
+            <div class="card-num">Перешкода 5</div>
+            <h4>"Я вже пробувала — нічого не вийшло"</h4>
+            <p>Спалена довіра. До нового продукту підходить зі скептицизмом.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>5 міфів у голові ЦА</h3>
+        <div class="cards-grid">
+          <div class="card yellow">
+            <div class="card-num">Міф 1 ⚡ Найруйнівніший</div>
+            <h4>"Треба спочатку ідеально вивчити мову"</h4>
+            <p>Чекає — а gap росте. Правда: проблема не в мові, а в упаковці досвіду.</p>
+          </div>
+          <div class="card yellow">
+            <div class="card-num">Міф 2</div>
+            <h4>"Бельгійці не беруть іноземців в офіс"</h4>
+            <p>Бачить тільки підтвердження (відмови). Confirmation bias.</p>
+          </div>
+          <div class="card yellow">
+            <div class="card-num">Міф 3</div>
+            <h4>"Моє резюме — це переклад старого"</h4>
+            <p>Перекладає дослівно. Не розуміє: потрібно переформатовувати під місцеві очікування.</p>
+          </div>
+          <div class="card yellow">
+            <div class="card-num">Міф 4</div>
+            <h4>"Гарний дизайн CV = краще резюме"</h4>
+            <p>Зробила CV в Canva. 5 годин. Рекрутер: "File not found." ATS не читає PDF із Canva.</p>
+          </div>
+          <div class="card yellow">
+            <div class="card-num">Міф 5</div>
+            <h4>"Якщо напишу все — мене візьмуть"</h4>
+            <p>CV на 3 сторінки. Рекрутер дивиться 7 секунд і не бачить головного.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Що пробувала — і що не подобалось</h3>
+        <ul>
+          <li><strong>Europass</strong> — місяцями. Жодної відповіді. <em>"Виглядає як бланк зі стоматологічної клініки."</em></li>
+          <li><strong>VDAB-траєкт</strong> — сертифікат без роботи. <em>"Не пояснив, як описати МОЮ посаду нідерландською."</em></li>
+          <li><strong>CV у Canva</strong> — "file not found". <em>"Я витратила вечір — і це взагалі не рахується."</em></li>
+          <li><strong>Знайома допомогла</strong> — не знала бельгійських стандартів</li>
+          <li><strong>Курси нідерландської</strong> — не вирішує проблему CV</li>
+        </ul>
+        <div class="quote red" style="margin-top:12px;"><em>"Я не хочу ще 3 місяці чекати. Я не хочу підписки. Я не хочу знову красивий файл, який ніхто не відкриє."</em></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ ЧАСТИНА 4 ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="part-num">Частина 4</div>
+        <h2>Трансформація, заперечення і очікування ринку</h2>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="subsection">
+        <h3>5 ідеальних результатів трансформації</h3>
+        <div class="cards-grid">
+          <div class="card green">
+            <div class="card-num">Результат 1</div>
+            <h4>Перше запрошення на інтерв'ю</h4>
+            <p>Читає <em>"Wij nodigen u uit voor een gesprek"</em>. Дзвонить мамі. Голос тремтить: <em>"Мене запросили."</em></p>
+          </div>
+          <div class="card green">
+            <div class="card-num">Результат 2</div>
+            <h4>Нормальна робота по спеціальності</h4>
+            <p>Не cleaning. Офіс. Щось, що можна сказати мамі без сорому. <em>"Я знову — та Олена, що вміє і знає."</em></p>
+          </div>
+          <div class="card green">
+            <div class="card-num">Результат 3</div>
+            <h4>Фінансова незалежність</h4>
+            <p>€1,800–2,200 замість €1,200. Більше не рахує кожне євро. <em>"Тепер я можу сама."</em></p>
+          </div>
+          <div class="card green">
+            <div class="card-num">Результат 4</div>
+            <h4>Гідність на роботі</h4>
+            <p>Коли тебе кличуть на ім'я. Коли питають думку. Коли ти — колега, а не "та українська жінка."</p>
+          </div>
+          <div class="card green">
+            <div class="card-num">Результат 5 ⭐</div>
+            <h4>Приклад для дітей</h4>
+            <p>Донька каже подрузі: <em>"Моя мама менеджер у компанії."</em> Олена чує це випадково. Найкращий момент за три роки.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Цитати, які хоче почути після трансформації</h3>
+        <div class="phrase-list">
+          <div class="phrase-item said-blue">
+            <div class="from">Рекрутер</div>
+            <div class="said"><em>"Uw ervaring is indrukwekkend."</em> (Ваш досвід вражає.)</div>
+          </div>
+          <div class="phrase-item said-blue">
+            <div class="from">Колега</div>
+            <div class="said"><em>"Ти вже робила таке в Україні? Це дуже корисно для нас."</em></div>
+          </div>
+          <div class="phrase-item said-blue">
+            <div class="from">Мама (сльози з обох боків)</div>
+            <div class="said"><em>"Доню, я так рада за тебе."</em></div>
+          </div>
+          <div class="phrase-item said-blue">
+            <div class="from">Подруга-скептик</div>
+            <div class="said"><em>"Як тобі вдалося? Навчи мене теж."</em></div>
+          </div>
+          <div class="phrase-item said-blue">
+            <div class="from">Донька</div>
+            <div class="said"><em>"Мамо, ти крута."</em></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Топ-5 заперечень і як закрити</h3>
+        <div style="overflow-x:auto;">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>Заперечення</th>
+                <th>Прихований страх</th>
+                <th>Як закрити</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>"А раптом знову нічого не зміниться?"</td>
+                <td>Боїться чергового розчарування</td>
+                <td>Гарантія 30 днів + кейс Тетяни + безкоштовний чекер</td>
+              </tr>
+              <tr>
+                <td>"Це занадто дорого"</td>
+                <td>Витратити останнє на даремне</td>
+                <td>Якір: "CV-консультант €150–400. Тут €9" + гарантія</td>
+              </tr>
+              <tr>
+                <td>"Моя нідерландська занадто слабка"</td>
+                <td>Навіть з гарним CV відхилять</td>
+                <td>"Навіть якщо NL на А2 — ми знаємо які вакансії підходять"</td>
+              </tr>
+              <tr>
+                <td>"Я вже пробувала — не допомогло"</td>
+                <td>Знову красивий файл без результату</td>
+                <td>Показати чим відрізняємось: переклад посад, DOCX, VDAB-структура</td>
+              </tr>
+              <tr>
+                <td>"Спочатку диплом / мова / статус"</td>
+                <td>Боїться спробувати і провалитися</td>
+                <td>"Не потрібен ідеальний момент. Потрібне перше запрошення."</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ ЧАСТИНА 5 ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="part-num">Частина 5</div>
+        <h2>Тригери покупки і механіка впливу</h2>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="subsection">
+        <h3>Ключові тригери</h3>
+        <div class="trigger-item star">
+          <div class="trigger-num">1</div>
+          <div class="trigger-content">
+            <h4>⭐ Історія подруги / українки, яка знайшла роботу — НАЙСИЛЬНІШИЙ</h4>
+            <p><em>"Якщо Катя з моїми ж умовами змогла — може, і я зможу?"</em> Порівняння з подібною людиною руйнує міф "це не для мене."<br><strong>Формат:</strong> Telegram-пост з реальною цитатою конкретної Тетяни.</p>
+          </div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-num">2</div>
+          <div class="trigger-content">
+            <h4>TP-дедлайн наближається</h4>
+            <p>Березень 2027. <em>"Якщо не зараз — то коли? Потім буде ще важче."</em></p>
+          </div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-num">3</div>
+          <div class="trigger-content">
+            <h4>Чергова відмова або тиша</h4>
+            <p>Після кожної нової відмови — вікно можливості. <em>"Так більше не можна. Треба щось змінити."</em></p>
+          </div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-num">4</div>
+          <div class="trigger-content">
+            <h4>Before/After реального CV</h4>
+            <p>Момент осяяння: <em>"Оце і є причина, чому мовчать."</em></p>
+          </div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-num">5</div>
+          <div class="trigger-content">
+            <h4>Втома від cleaning/horeca</h4>
+            <p><em>"Я більше не можу. Треба щось міняти."</em> Емоційна межа — готова діяти.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Три точки неповернення</h3>
+        <div class="moment-cards">
+          <div class="moment-card">
+            <h4>Розмова з донькою</h4>
+            <p>Дитина запитала незручне → <em>"Я не можу дозволити, щоб діти так мене сприймали. Зараз."</em></p>
+          </div>
+          <div class="moment-card">
+            <h4>Подруга хвалиться офісною</h4>
+            <p>Особливо якщо "не краща" за неї → <em>"Якщо вона — то і я зможу. Як?"</em></p>
+          </div>
+          <div class="moment-card">
+            <h4>До TP — менше року</h4>
+            <p>Тривога переходить в дію. <em>"Або зараз, або потім буде ще складніше."</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Фінальний внутрішній діалог перед оплатою</h3>
+        <div class="identity-split">
+          <div class="identity-col after">
+            <div class="col-label">Останні сумніви</div>
+            <p><em>"А раптом знову нічого... €9 — це не багато, але... Може, спочатку безкоштовно?"</em></p>
+          </div>
+          <div class="identity-col before">
+            <div class="col-label">Аргументи "ТАК"</div>
+            <p><em>"Безкоштовний чекер вже показав 32 бали. Катя знайшла роботу за 12 днів. Жодних підписок."</em></p>
+          </div>
+        </div>
+        <div class="quote red" style="margin-top:12px;"><strong>Що може зупинити в останній момент:</strong> незрозумілий процес оплати · відсутність українського інтерфейсу · немає гарантії повернення · немає реального кейсу з ім'ям і містом</div>
+        <div class="quote green" style="margin-top:8px;"><strong>Що підштовхує:</strong> "Тетяна, Брюгге: отримала запрошення за 9 днів" · Значок "Повернення протягом 30 днів" · "Старт завтра"</div>
+      </div>
+
+      <div class="subsection">
+        <h3>Формати довіри (від більшого до меншого)</h3>
+        <div class="trust-grid">
+          <div class="trust-box yes">
+            <div class="trust-label">Що викликає довіру</div>
+            <ul>
+              <li>Рекомендація подруги в Telegram/Facebook</li>
+              <li>Before/After CV — візуально</li>
+              <li>Відео українською: "як це працює за 3 хвилини"</li>
+              <li>Відгуки з ім'ям, містом, посадою до/після</li>
+            </ul>
+          </div>
+          <div class="trust-box no">
+            <div class="trust-label">Що викликає підозру</div>
+            <ul>
+              <li>Обіцянки "гарантована робота за 30 днів"</li>
+              <li>Складний інтерфейс</li>
+              <li>Відсутність украінської</li>
+              <li>Підписка (явна або прихована)</li>
+              <li>Немає конкретних кейсів</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Ключові фрази довіри</h3>
+        <div class="phrase-tags">
+          <span class="phrase-tag">"Без підписки"</span>
+          <span class="phrase-tag">"Повернення грошей"</span>
+          <span class="phrase-tag">"Навіть якщо NL на А2"</span>
+          <span class="phrase-tag">"DOCX-формат — той, який просять агентства"</span>
+          <span class="phrase-tag">"Тетяна з Гента: запрошення за 12 днів"</span>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Оптимальна структура оффера</h3>
+        <div class="offer-steps">
+          <div class="offer-step">
+            <div class="offer-step-num">1</div>
+            <div>
+              <div class="offer-step-label">Біль</div>
+              <p><em>"Надсилаєш CV — тиша?"</em> — впізнає себе</p>
+            </div>
+          </div>
+          <div class="offer-step">
+            <div class="offer-step-num">2</div>
+            <div>
+              <div class="offer-step-label">Причина</div>
+              <p><em>"Ваша українська посада просто не зчитується тут"</em> — не провина, пояснення</p>
+            </div>
+          </div>
+          <div class="offer-step">
+            <div class="offer-step-num">3</div>
+            <div>
+              <div class="offer-step-label">Рішення</div>
+              <p><em>"15 хвилин — і твій досвід зазвучить по-бельгійськи"</em></p>
+            </div>
+          </div>
+          <div class="offer-step">
+            <div class="offer-step-num">4</div>
+            <div>
+              <div class="offer-step-label">Доказ</div>
+              <p>Кейс Тетяни — реальна людина, ім'я, місто, результат</p>
+            </div>
+          </div>
+          <div class="offer-step">
+            <div class="offer-step-num">5</div>
+            <div>
+              <div class="offer-step-label">Антиризик</div>
+              <p><em>"Жодних підписок. €9 одноразово. Повернення за 30 днів."</em></p>
+            </div>
+          </div>
+          <div class="offer-step">
+            <div class="offer-step-num">6</div>
+            <div>
+              <div class="offer-step-label">CTA</div>
+              <p><em>"Перевір своє CV безкоштовно зараз."</em></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Маркетинговий шлях (максимально короткий)</h3>
+        <div class="funnel-path">
+          <div class="funnel-node">Telegram-пост з історією</div>
+          <div class="funnel-arrow">→</div>
+          <div class="funnel-node">CV Checker безкоштовно</div>
+          <div class="funnel-arrow">→</div>
+          <div class="funnel-node">Результат (низький бал + чому)</div>
+          <div class="funnel-arrow">→</div>
+          <div class="funnel-node">Email зі звітом + оффер €9</div>
+          <div class="funnel-arrow">→</div>
+          <div class="funnel-node">💳 Покупка</div>
+        </div>
+        <div class="quote green" style="margin-top:12px;">Весь шлях: <strong>20–30 хвилин.</strong> Не тижні прогріву.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ ВИСНОВОК ══ -->
+  <div class="conclusion">
+    <h2>Головний висновок</h2>
+    <div class="core">Олена не купує CV.<br>Вона купує <strong>повернення ідентичності.</strong><br>Право знову назвати себе фахівцем — і щоб це нарешті почули.</div>
+    <div class="formula">
+      <strong>Ключова формула маркетингу:</strong><br>
+      Визнати несправедливість системи <em>(знімає провину)</em><br>
+      + дати конкретний інструмент <em>(повертає контроль)</em><br>
+      + показати що хтось схожий вже зміг <em>(руйнує міф "це не для мене")</em>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
